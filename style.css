@@ -106,6 +106,18 @@ button { cursor: pointer; }
 
 .view-cart:hover img { filter: brightness(1.25); }
 
+.view-cart-count {
+  position: absolute;
+  top: 60.662%;
+  left: 32.112%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: clamp(11px, calc(15 * var(--u)), 16px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 1px 3px #000;
+}
+
 .hero h1 {
   opacity: 0;
   pointer-events: none;
@@ -255,12 +267,19 @@ button { cursor: pointer; }
   background: #bababa;
 }
 
+.cart-popup[data-checkout] {
+  --popup-width: min(656px, calc((100dvh - 32px) * 656 / 410));
+  overflow: visible;
+}
+
 .cart-body {
   margin: 0 16px 16px;
   padding: 12px;
   border: 1px solid var(--red);
   font-size: 14.83px;
 }
+
+.cart-total { margin-bottom: 10px; font-weight: 700; }
 
 .cart-entry {
   display: grid;
@@ -277,6 +296,78 @@ button { cursor: pointer; }
 
 .cart-entry img { aspect-ratio: 1; object-fit: cover; }
 .cart-entry strong { display: block; }
+
+.cart-entry-controls {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.cart-remove {
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+}
+
+.cart-remove:hover { background: rgb(117 7 15 / 9%); }
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.cart-proceed {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--red);
+  font-weight: 700;
+}
+
+.cart-proceed:hover:not(:disabled) { background: #4c050a; }
+.cart-proceed:disabled { opacity: 0.6; cursor: default; }
+
+.checkout-panel {
+  --cross-x: 94.172%;
+  --cross-y: 9.824%;
+  --cross-width: 2.502%;
+  --cross-height: 4.127%;
+  position: relative;
+}
+
+.checkout-panel > img { position: relative; }
+
+.checkout-confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.checkout-confetti span {
+  position: absolute;
+  opacity: 0;
+  animation: checkout-confetti ease-out both;
+}
+
+@keyframes checkout-confetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  8% { opacity: 1; }
+  42% {
+    transform: translate(calc(var(--drift) * 0.65), var(--rise)) rotate(calc(var(--spin) / 2));
+    animation-timing-function: ease-in;
+  }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), 32vh) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .checkout-confetti { display: none; }
+}
 
 .description-header {
   display: flex;
@@ -372,7 +463,8 @@ button { cursor: pointer; }
 
 .description-add:hover img { filter: brightness(1.1); }
 .description-add:focus-visible { outline-offset: -2px; }
-.description-cart-status { font-size: 12px; }
+.description-cart-status { flex-basis: 100%; font-size: 12px; text-align: right; }
+.description-cart-status:empty { display: none; }
 
 .discount-popup { --popup-width: min(467px, calc((100dvh - 32px) * 467 / 539)); }
 .discount-popup[data-step="confirm"] { --popup-width: 613px; }

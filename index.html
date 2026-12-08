@@ -22,6 +22,7 @@
           <a class="wordmark" href="#top" aria-label="75% more, home"><span>75%</span><br><span>more</span></a>
           <button class="view-cart" type="button" aria-haspopup="dialog" aria-controls="cart-popup">
             <img src="immagini/viewcart.svg" width="126" height="68" alt="View cart">
+            <span class="view-cart-count" aria-hidden="true" hidden></span>
           </button>
           <h1 aria-label="75% more exploitation">
             <span>75%</span> <span>more</span>
@@ -431,6 +432,7 @@
           <p class="description-year"></p>
           <div class="description-actions">
             <p class="description-cart-status" role="status"></p>
+            <button class="cart-remove description-remove" type="button" hidden>Remove one</button>
             <button class="description-add" type="button">
               <img src="immagini/newaddtocart.svg" width="98" height="41" alt="Add to cart">
             </button>
@@ -441,17 +443,34 @@
   </dialog>
 
   <dialog class="art-popup cart-popup" id="cart-popup" aria-labelledby="cart-title" tabindex="-1">
-    <header class="description-header">
-      <h2 id="cart-title">Cart</h2>
-      <button class="popup-close panel-close" type="button" aria-label="Close cart">
-        <svg viewBox="625.055 12.3893 16.416 16.92" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M625.055 29.3093L631.439 20.4773L625.583 12.3893H629.135L631.775 16.2053L633.263 18.3173C633.791 17.5973 634.271 16.9253 634.751 16.2053L637.391 12.3893H640.943L635.135 20.3813L641.471 29.3093H637.871L634.991 25.1093L633.263 22.5653L631.535 25.1093L628.631 29.3093H625.055Z"/>
+    <div class="cart-panel">
+      <header class="description-header">
+        <h2 id="cart-title">Cart</h2>
+        <button class="popup-close panel-close" type="button" aria-label="Close cart">
+          <svg viewBox="625.055 12.3893 16.416 16.92" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M625.055 29.3093L631.439 20.4773L625.583 12.3893H629.135L631.775 16.2053L633.263 18.3173C633.791 17.5973 634.271 16.9253 634.751 16.2053L637.391 12.3893H640.943L635.135 20.3813L641.471 29.3093H637.871L634.991 25.1093L633.263 22.5653L631.535 25.1093L628.631 29.3093H625.055Z"/>
+          </svg>
+        </button>
+      </header>
+      <div class="cart-body">
+        <p class="cart-total" role="status">0 items</p>
+        <p class="cart-empty">Your cart is empty.</p>
+        <ul class="cart-items" aria-label="Items in cart"></ul>
+        <div class="cart-actions">
+          <button class="cart-proceed" type="button" disabled>Proceed to check out</button>
+        </div>
+      </div>
+    </div>
+    <div class="checkout-panel" hidden>
+      <div class="checkout-confetti" aria-hidden="true"></div>
+      <img src="immagini/checkout%20card.svg" width="656" height="410" alt="">
+      <h2 id="checkout-title" hidden>Checkout successful! The real cost is still pending.</h2>
+      <p id="checkout-description" hidden>Fortunately, the price we pay is the same for everyone: we must all face the consequences of exploiting one another for profit and selfish gain. Total cost for this purchase: our future. Hope to see you again soon!</p>
+      <button class="popup-close" type="button" aria-label="Close checkout">
+        <svg viewBox="609.56 31.8188 16.416 16.92" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M609.56 48.7388L615.944 39.9068L610.088 31.8188H613.64L616.28 35.6348L617.768 37.7468C618.296 37.0268 618.776 36.3548 619.256 35.6348L621.896 31.8188H625.448L619.64 39.8108L625.976 48.7388H622.376L619.496 44.5388L617.768 41.9948L616.04 44.5388L613.136 48.7388H609.56Z"/>
         </svg>
       </button>
-    </header>
-    <div class="cart-body">
-      <p class="cart-empty">Your cart is empty.</p>
-      <ul class="cart-items" aria-label="Items in cart"></ul>
     </div>
   </dialog>
 

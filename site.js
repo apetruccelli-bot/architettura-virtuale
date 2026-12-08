@@ -11,13 +11,43 @@ const descriptionText = descriptionPopup.querySelector(".description-text");
 const descriptionYear = descriptionPopup.querySelector(".description-year");
 const descriptionCartStatus = descriptionPopup.querySelector(".description-cart-status");
 const descriptionAdd = descriptionPopup.querySelector(".description-add");
+const descriptionRemove = descriptionPopup.querySelector(".description-remove");
 const cart = new Map();
 const viewCart = document.querySelector(".view-cart");
+const viewCartCount = viewCart.querySelector(".view-cart-count");
 const cartPopup = document.querySelector(".cart-popup");
+const cartPanel = cartPopup.querySelector(".cart-panel");
+const checkoutPanel = cartPopup.querySelector(".checkout-panel");
+const checkoutConfetti = checkoutPanel.querySelector(".checkout-confetti");
+const cartProceed = cartPopup.querySelector(".cart-proceed");
 const cartItems = cartPopup.querySelector(".cart-items");
 const cartEmpty = cartPopup.querySelector(".cart-empty");
+const cartTotal = cartPopup.querySelector(".cart-total");
+const cartClose = cartPanel.querySelector(".popup-close");
 let activeDescription;
 let descriptionTimeline;
+
+function updateCartCount() {
+  const count = [...cart.values()].reduce((total, quantity) => total + quantity, 0);
+  const label = `${count} ${count === 1 ? "item" : "items"}`;
+  viewCartCount.textContent = count;
+  viewCartCount.hidden = count === 0;
+  viewCart.setAttribute("aria-label", `View cart, ${label}`);
+  cartTotal.textContent = label;
+  cartEmpty.hidden = count > 0;
+  cartProceed.disabled = count === 0;
+}
+
+function changeCartQuantity(item, change) {
+  const quantity = Math.max(0, (cart.get(item) ?? 0) + change);
+  if (quantity > 0) {
+    cart.set(item, quantity);
+  } else {
+    cart.delete(item);
+  }
+  updateCartCount();
+  return quantity;
+}
 
 viewCart.addEventListener("click", () => {
   const rows = [...cart].map(([item, quantity]) => {
@@ -28,26 +58,105 @@ viewCart.addEventListener("click", () => {
     const title = document.createElement("strong");
     const year = document.createElement("span");
     const count = document.createElement("span");
+    const controls = document.createElement("div");
+    const remove = document.createElement("button");
     row.className = "cart-entry";
+    controls.className = "cart-entry-controls";
     title.textContent = entry.dataset.title;
     year.textContent = entry.dataset.year;
     count.textContent = `× ${quantity}`;
+    remove.type = "button";
+    remove.className = "cart-remove";
+    remove.textContent = "Remove one";
+    remove.setAttribute("aria-label", `Remove one ${entry.dataset.title} from cart`);
+    remove.addEventListener("click", () => {
+      const remaining = changeCartQuantity(item, -1);
+      if (remaining > 0) {
+        count.textContent = `× ${remaining}`;
+        return;
+      }
+
+      const nextFocus = row.nextElementSibling?.querySelector(".cart-remove") ??
+        row.previousElementSibling?.querySelector(".cart-remove") ?? cartClose;
+      row.remove();
+      nextFocus.focus();
+    });
     details.append(title, year);
-    row.append(cardImage.cloneNode(), details, count);
+    controls.append(count, remove);
+    row.append(cardImage.cloneNode(), details, controls);
     return row;
   });
   cartItems.replaceChildren(...rows);
-  cartEmpty.hidden = rows.length > 0;
+  cartPanel.hidden = false;
+  checkoutPanel.hidden = true;
+  cartPopup.removeAttribute("data-checkout");
+  cartPopup.setAttribute("aria-labelledby", "cart-title");
+  cartPopup.removeAttribute("aria-describedby");
   cartPopup.showModal();
 });
 
-cartPopup.querySelector(".panel-close").addEventListener("click", () => cartPopup.close());
+cartProceed.addEventListener("click", () => {
+  cartPanel.hidden = true;
+  checkoutPanel.hidden = false;
+  cartPopup.setAttribute("data-checkout", "");
+  cartPopup.setAttribute("aria-labelledby", "checkout-title");
+  cartPopup.setAttribute("aria-describedby", "checkout-description");
+  cartPopup.scrollTop = 0;
+  cartPopup.focus({ preventScroll: true });
+  playCheckoutConfetti();
+});
+
+function playCheckoutConfetti() {
+  if (motionPreference.matches) return;
+
+  const colors = ["#75070f", "#a7111d", "#d72332", "#f34252"];
+  const pieces = Array.from({ length: 72 }, (_, index) => {
+    const piece = document.createElement("span");
+    const direction = index < 36 ? 1 : -1;
+    const size = 4 + Math.random() * 6;
+
+    piece.style.left = direction === 1 ? "6vw" : "94vw";
+    piece.style.top = `${68 + Math.random() * 14}vh`;
+    piece.style.width = `${size}px`;
+    piece.style.height = `${size * 1.45}px`;
+    piece.style.backgroundColor = colors[index % colors.length];
+    piece.style.animationDuration = `${1.5 + Math.random()}s`;
+    piece.style.animationDelay = `${Math.random() * 0.18}s`;
+    piece.style.setProperty("--drift", `${direction * (10 + Math.random() * 39)}vw`);
+    piece.style.setProperty("--rise", `${-(27 + Math.random() * 56)}vh`);
+    piece.style.setProperty("--spin", `${direction * (240 + Math.random() * 660)}deg`);
+    piece.addEventListener("animationend", () => piece.remove(), { once: true });
+    return piece;
+  });
+  checkoutConfetti.replaceChildren(...pieces);
+}
+
+cartPopup.addEventListener("close", () => {
+  if (!cartPopup.open) checkoutConfetti.replaceChildren();
+});
+
+for (const button of cartPopup.querySelectorAll(".popup-close")) {
+  button.addEventListener("click", () => cartPopup.close());
+}
+
+updateCartCount();
 
 descriptionPopup.querySelector(".description-close").addEventListener("click", () => descriptionPopup.close());
+
+function updateDescriptionCart(quantity, message = quantity > 0 ? `In cart · ${quantity}` : "") {
+  descriptionRemove.hidden = quantity === 0;
+  descriptionCartStatus.textContent = message;
+}
+
 descriptionAdd.addEventListener("click", () => {
-  const quantity = (cart.get(activeDescription) ?? 0) + 1;
-  cart.set(activeDescription, quantity);
-  descriptionCartStatus.textContent = `Added to cart · ${quantity}`;
+  const quantity = changeCartQuantity(activeDescription, 1);
+  updateDescriptionCart(quantity, `Added to cart · ${quantity}`);
+});
+
+descriptionRemove.addEventListener("click", () => {
+  const quantity = changeCartQuantity(activeDescription, -1);
+  updateDescriptionCart(quantity, quantity ? `In cart · ${quantity}` : "Removed from cart");
+  if (quantity === 0) descriptionAdd.focus();
 });
 
 function openDescription(event) {
@@ -64,8 +173,8 @@ function openDescription(event) {
   descriptionYear.textContent = entry.dataset.year;
   descriptionText.replaceChildren(...entry.cloneNode(true).children);
   descriptionAdd.setAttribute("aria-label", `Add ${entry.dataset.title} to cart`);
-  const quantity = cart.get(activeDescription);
-  descriptionCartStatus.textContent = quantity ? `Added to cart · ${quantity}` : "";
+  descriptionRemove.setAttribute("aria-label", `Remove one ${entry.dataset.title} from cart`);
+  updateDescriptionCart(cart.get(activeDescription) ?? 0);
   descriptionPopup.showModal();
   descriptionText.scrollTop = 0;
 }
