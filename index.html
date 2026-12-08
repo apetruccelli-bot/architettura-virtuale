@@ -20,15 +20,8 @@
       <div class="opening-stage">
         <header class="hero">
           <a class="wordmark" href="#top" aria-label="75% more, home"><span>75%</span><br><span>more</span></a>
-          <form class="search" role="search">
-            <button type="submit" aria-label="Search the fashion timeline">
-              <span class="search-icon" aria-hidden="true"></span>
-            </button>
-            <input type="search" name="query" aria-label="Search the fashion timeline" autocomplete="off">
-          </form>
-          <button class="cart-button" type="button" aria-haspopup="dialog">
-            <span>Add to cart</span>
-            <span class="cart-icon" aria-hidden="true"><i></i></span>
+          <button class="view-cart" type="button" aria-haspopup="dialog" aria-controls="cart-popup">
+            <img src="immagini/viewcart.svg" width="126" height="68" alt="View cart">
           </button>
           <h1 aria-label="75% more exploitation">
             <span>75%</span> <span>more</span>
@@ -42,178 +35,467 @@
           </h1>
         </header>
 
-        <nav class="topics" aria-label="Topics">
-          <a href="#evolution">
-            <img src="immagini/img1.png" width="231" height="234" alt="">
-            <span>Evolution of fashion</span>
-          </a>
-          <a href="#purchases">
-            <img src="immagini/img2.png" width="232" height="234" alt="">
-            <span>Psychology of purchases</span>
-          </a>
-          <a href="#labour">
-            <img src="immagini/img3.png" width="232" height="234" alt="">
-            <span>Exploitation of labour</span>
-          </a>
-        </nav>
       </div>
     </div>
 
-    <main>
-      <section class="evolution" id="evolution" aria-labelledby="evolution-title">
+    <main class="timeline-overview">
+      <section class="timeline-section evolution" id="evolution" aria-labelledby="evolution-title">
         <header class="section-copy">
           <h2 id="evolution-title">Evolution of fashion</h2>
           <p>Fashion evolved from a way to protect the body into a means of expressing identity and social status. Advances in machinery and materials, followed by the expansion of global supply chains, made clothing faster and cheaper to produce, paving the way for fast fashion. Today, this system faces growing scrutiny over overproduction and waste, prompting measures such as the EU’s ban on destroying unsold clothing.</p>
         </header>
-        <p class="search-status" role="status" hidden></p>
-        <ol class="timeline" aria-label="Evolution of fashion timeline" tabindex="0">
-          <li>
-            <img class="monochrome" src="immagini/img4.png" width="239" height="233" alt="">
-            <time datetime="1764">1764</time>
-            <span class="timeline-label">Spinning jenny</span>
+        <ol class="timeline" data-scroll-speed="16" aria-label="Evolution of fashion timeline" tabindex="0">
+          <li data-description="spinning-jenny">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img4.png" width="239" height="233" alt="">
+              <time datetime="1764">1764</time>
+              <span class="timeline-label">Spinning jenny</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img5.png" width="239" height="233" alt="">
-            <time datetime="1769">1769</time>
-            <span class="timeline-label">Arkwright’s water frame</span>
+          <li data-description="water-frame">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img5.png" width="239" height="233" alt="">
+              <time datetime="1769">1769</time>
+              <span class="timeline-label">Arkwright’s water frame</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img6.png" width="239" height="233" alt="">
-            <time datetime="1779">1779</time>
-            <span class="timeline-label">Crompton’s spinning mule</span>
+          <li data-description="spinning-mule">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img6.png" width="239" height="233" alt="">
+              <time datetime="1779">1779</time>
+              <span class="timeline-label">Crompton’s spinning mule</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img7.png" width="239" height="233" alt="">
-            <time datetime="1851">1851</time>
-            <span class="timeline-label">Sewing machine</span>
+          <li data-description="sewing-machine">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img7.png" width="239" height="233" alt="">
+              <time datetime="1851">1851</time>
+              <span class="timeline-label">Sewing machine</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img8.png" width="239" height="233" alt="">
-            <time datetime="1939">1939</time>
-            <span class="timeline-label">Nylon production begins</span>
+          <li data-description="nylon">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img8.png" width="239" height="233" alt="">
+              <time datetime="1939">1939</time>
+              <span class="timeline-label">Nylon production begins</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img9.png" width="239" height="233" alt="">
-            <span class="date">1974 - 2005</span>
-            <span class="timeline-label">The Multifibre Arrangement</span>
+          <li data-description="multifibre-arrangement">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img9.png" width="239" height="233" alt="">
+              <span class="date">1974 - 2005</span>
+              <span class="timeline-label">The Multifibre Arrangement</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img10.png" width="237" height="233" alt="">
-            <time datetime="1974">1974</time>
-            <span class="timeline-label">Zara opens</span>
+          <li data-description="zara">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img10.png" width="237" height="233" alt="">
+              <time datetime="1975">1975</time>
+              <span class="timeline-label">Zara opens</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img11.png" width="239" height="233" alt="">
-            <time datetime="1996">1996</time>
-            <span class="timeline-label">International production</span>
+          <li data-description="international-production">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img11.png" width="239" height="233" alt="">
+              <time datetime="1996">1996</time>
+              <span class="timeline-label">International production</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img12.png" width="239" height="233" alt="">
-            <time datetime="2008">2008</time>
-            <span class="timeline-label">Shien is funded</span>
+          <li data-description="shein">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img12.png" width="239" height="233" alt="">
+              <time datetime="2008">2008</time>
+              <span class="timeline-label">SHEIN is founded</span>
+            </button>
           </li>
-          <li>
-            <img class="monochrome" src="immagini/img13.png" width="239" height="233" alt="">
-            <time datetime="2026">2026</time>
-            <span class="timeline-label">Ban on destroying unsold clothing</span>
+          <li data-description="unsold-clothing">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img13.png" width="239" height="233" alt="">
+              <time datetime="2026">2026</time>
+              <span class="timeline-label">Ban on destroying unsold clothing</span>
+            </button>
           </li>
         </ol>
       </section>
 
-      <aside class="banner" aria-label="About the spinning jenny">
-        <p>allowed one operator to work several spindles simultaneously. The jenny was powered by hand, rather than steam or water. It could therefore operate in homes and small workshops.</p>
-      </aside>
-
-      <section class="purchases" id="purchases" aria-labelledby="purchases-title">
+      <section class="timeline-section purchases" id="purchases" aria-labelledby="purchases-title">
         <header class="section-copy">
           <h2 id="purchases-title">Psychology behind purchases</h2>
           <p>Our purchasing decisions are shaped by emotions, learned associations, and the anticipation of rewards. Over time, businesses have applied psychological research to advertising and shopping experiences, using loyalty programmes, social influence, and digital tactics that create urgency and encourage repeat purchases. This timeline traces how discoveries about human behaviour became tools for influencing what, when, and how much we buy.</p>
         </header>
-        <ol class="timeline" aria-label="Psychology behind purchases timeline" tabindex="0">
-          <li>
-            <img src="immagini/img15.png" width="157" height="155" alt="">
-            <time datetime="1904">1904</time>
-            <span class="timeline-label">Classical conditioning</span>
+        <ol class="timeline" data-scroll-speed="42" aria-label="Psychology behind purchases timeline" tabindex="0">
+          <li data-description="classical-conditioning">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img15.png" width="157" height="155" alt="">
+              <time datetime="1904">1904</time>
+              <span class="timeline-label">Classical conditioning</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img16.png" width="156" height="155" alt="">
-            <time datetime="1910">1910</time>
-            <span class="timeline-label">Dopamine first synthesised</span>
+          <li data-description="dopamine">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img16.png" width="156" height="155" alt="">
+              <time datetime="1910">1910</time>
+              <span class="timeline-label">Dopamine first synthesised</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img17.png" width="156" height="155" alt="">
-            <time datetime="1920">1920</time>
-            <span class="timeline-label">Psychology enters advertising</span>
+          <li data-description="psychology-enters-advertising">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img17.png" width="156" height="155" alt="">
+              <time datetime="1920">1920</time>
+              <span class="timeline-label">Psychology enters advertising</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img18.png" width="152" height="155" alt="">
-            <time datetime="1954">1954</time>
-            <span class="timeline-label">Reinforcement in the brain</span>
+          <li data-description="reinforcement-and-the-brain">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img18.png" width="152" height="155" alt="">
+              <time datetime="1954">1954</time>
+              <span class="timeline-label">Reinforcement in the brain</span>
+            </button>
           </li>
-          <li>
-            <img class="monochrome" src="immagini/img19.png" width="158" height="155" alt="">
-            <time datetime="1957">1957</time>
-            <span class="timeline-label">Dopamine in brain tissue</span>
+          <li data-description="dopamine-in-brain-tissue">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img19.png" width="158" height="155" alt="">
+              <time datetime="1957">1957</time>
+              <span class="timeline-label">Dopamine in brain tissue</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img20.png" width="160" height="155" alt="">
-            <time datetime="1997">1997</time>
-            <span class="timeline-label">Reward prediction errors</span>
+          <li data-description="reward-prediction-errors">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img20.png" width="160" height="155" alt="">
+              <time datetime="1997">1997</time>
+              <span class="timeline-label">Reward prediction errors</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img21.png" width="154" height="157" alt="">
-            <time datetime="2006">2006</time>
-            <span class="timeline-label">The illusion of progress</span>
+          <li data-description="loyalty-programmes">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img21.png" width="154" height="157" alt="">
+              <time datetime="2006">2006</time>
+              <span class="timeline-label">The illusion of progress</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img22.png" width="156" height="155" alt="">
-            <time datetime="2007">2007</time>
-            <span class="timeline-label timeline-label--long">Brain imaging and purchase decisions</span>
+          <li data-description="brain-imaging-and-purchases">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img22.png" width="156" height="155" alt="">
+              <time datetime="2007">2007</time>
+              <span class="timeline-label timeline-label--long">Brain imaging and purchase decisions</span>
+            </button>
           </li>
-          <li>
-            <img class="monochrome" src="immagini/img23.png" width="152" height="155" alt="">
-            <time datetime="2012">2012</time>
-            <span class="timeline-label">YouTube haul videos</span>
+          <li data-description="youtube-haul-videos">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img23.png" width="152" height="155" alt="">
+              <time datetime="2012">2012</time>
+              <span class="timeline-label">YouTube haul videos</span>
+            </button>
           </li>
-          <li>
-            <img src="immagini/img24.png" width="156" height="155" alt="">
-            <time datetime="2019">2019</time>
-            <span class="timeline-label">Dark patterns</span>
+          <li data-description="dark-patterns">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img24.png" width="156" height="155" alt="">
+              <time datetime="2019">2019</time>
+              <span class="timeline-label">Dark patterns</span>
+            </button>
           </li>
-          <li>
-            <img class="monochrome" src="immagini/img25.png" width="156" height="155" alt="">
-            <time datetime="2021">2021</time>
-            <span class="timeline-label">Pandemic and online shopping</span>
+          <li data-description="pandemic-and-online-shopping">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img25.png" width="156" height="155" alt="">
+              <time datetime="2021">2021</time>
+              <span class="timeline-label">Pandemic and online shopping</span>
+            </button>
           </li>
-          <li>
-            <img class="monochrome" src="immagini/img26.png" width="156" height="155" alt="">
-            <time datetime="2022">2022</time>
-            <span class="timeline-label">Buy Now, Pay Later</span>
+          <li data-description="buy-now-pay-later">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img class="monochrome" src="immagini/img26.png" width="156" height="155" alt="">
+              <time datetime="2022">2022</time>
+              <span class="timeline-label">Buy Now, Pay Later</span>
+            </button>
           </li>
         </ol>
       </section>
 
-      <section class="labour" id="labour" aria-label="Exploitation of labour"></section>
+      <section class="timeline-section labour" id="labour" aria-labelledby="labour-title">
+        <header class="section-copy">
+          <h2 id="labour-title">Exploitation of the workforce</h2>
+          <p>The history of fashion is closely connected to the exploitation of the people who produce it. From slavery on cotton plantations to unsafe garment factories and excessive working hours, the pressure to produce more at lower costs has repeatedly come at a human price. Despite reforms and growing awareness, protecting workers remains a central challenge for the industry.</p>
+        </header>
+        <ol class="timeline" data-scroll-speed="27" aria-label="Exploitation of the workforce timeline" tabindex="0">
+          <li data-description="cotton-production-and-slavery">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img27.png" width="158" height="154" alt="">
+              <time datetime="1781">1781</time>
+              <span class="timeline-label">Cotton production and slavery</span>
+            </button>
+          </li>
+          <li data-description="factory-act">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img28.png" width="153" height="154" alt="">
+              <time datetime="1833">1833</time>
+              <span class="timeline-label">Factory Act limits child labour</span>
+            </button>
+          </li>
+          <li data-description="slavery-abolished-us">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img29.png" width="156" height="153" alt="">
+              <time datetime="1865">1865</time>
+              <span class="timeline-label">Slavery is abolished in the US</span>
+            </button>
+          </li>
+          <li data-description="triangle-waist-company-fire">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img30.png" width="152" height="153" alt="">
+              <time datetime="1911">1911</time>
+              <span class="timeline-label">Triangle Waist Company fire</span>
+            </button>
+          </li>
+          <li data-description="el-monte-forced-labour">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img31.png" width="155" height="153" alt="">
+              <time datetime="1995">1995</time>
+              <span class="timeline-label timeline-label--long">Forced labour exposed in California</span>
+            </button>
+          </li>
+          <li data-description="ali-enterprises-fire">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img32.png" width="157" height="149" alt="">
+              <time datetime="2012">2012</time>
+              <span class="timeline-label timeline-label--long">Ali Enterprises factory fire, Pakistan</span>
+            </button>
+          </li>
+          <li data-description="tazreen-fashions-fire">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img33.png" width="153" height="149" alt="">
+              <time datetime="2012">2012</time>
+              <span class="timeline-label timeline-label--extra-long">Tazreen Fashions factory fire, Bangladesh</span>
+            </button>
+          </li>
+          <li data-description="rana-plaza-collapse">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img34.png" width="156" height="149" alt="">
+              <time datetime="2013">2013</time>
+              <span class="timeline-label">Rana Plaza collapse, Bangladesh</span>
+            </button>
+          </li>
+          <li data-description="bangladesh-accord">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img35.png" width="152" height="148" alt="">
+              <time datetime="2013">2013</time>
+              <span class="timeline-label timeline-label--long">Bangladesh Accord on factory safety</span>
+            </button>
+          </li>
+          <li data-description="shein-supply-chain-investigation">
+            <button class="timeline-detail" type="button" aria-haspopup="dialog" aria-controls="timeline-description">
+              <img src="immagini/img36.png" width="155" height="148" alt="">
+              <time datetime="2021">2021</time>
+              <span class="timeline-label timeline-label--long">Investigation into SHEIN’s supply chain</span>
+            </button>
+          </li>
+        </ol>
+      </section>
     </main>
   </div>
 
-  <dialog class="empathy-popup" aria-label="Beware. You may recognise your lack of empathy."
+  <template id="timeline-descriptions">
+    <article data-description="spinning-jenny" data-title="Spinning jenny" data-year="1764">
+      <p>The jenny allowed one operator to work several spindles simultaneously. The jenny was powered by hand, rather than steam or water. It could therefore operate in homes and small workshops.</p>
+    </article>
+    <article data-description="water-frame" data-title="Arkwright’s water frame" data-year="1769">
+      <p>Arkwright’s water frame used sets of rollers to draw cotton fibres out into a thinner strand. Rotating spindles then twisted that strand into yarn. Driven by a waterwheel, the machine could produce large quantities of yarn without relying on a person turning the whole mechanism by hand. It was particularly suitable for producing strong warp yarn.</p>
+      <p>The water frame helped establish the factory as a central institution of industrial production.</p>
+    </article>
+    <article data-description="spinning-mule" data-title="Crompton’s spinning mule" data-year="1779">
+      <p>Samuel Crompton combined features of the jenny and the water frame. British efforts to imitate and compete with Indian cloth were an important driver of these innovations. Britain did not invent cotton textiles; mechanisation changed its capacity to compete in their production.</p>
+    </article>
+    <article data-description="sewing-machine" data-title="Sewing machine" data-year="1851">
+      <p>Various attempts at a machine had been made during the 1830s and 1840s, but the first commercially and technically successful one was patented in the United States by Isaac Singer, in 1851. The sewing machine was revolutionary as a labour-saving device.</p>
+    </article>
+    <article data-description="nylon" data-title="Nylon" data-year="1939">
+      <p>Beginning of the commercial production of nylon.</p>
+    </article>
+    <article data-description="multifibre-arrangement" data-title="The Multifibre Arrangement" data-year="1974">
+      <p>It provided a framework through which importing countries could restrict imports of particular textiles and garments from particular exporting countries. Its purpose was to protect domestic industries threatened by rapidly increasing imports.</p>
+      <p>In 2005, the Multifibre Arrangement ended. This helped make large international clothing supply chains possible.</p>
+    </article>
+    <article data-description="zara" data-title="Zara" data-year="1975">
+      <p>Zara opened its first store.</p>
+    </article>
+    <article data-description="international-production" data-title="International production" data-year="1996">
+      <p>Production becomes increasingly more international. An account published in 1996 documented the movement of production toward lower-cost locations and the expansion of clothing and textile industries across developing economies.</p>
+    </article>
+    <article data-description="shein" data-title="SHEIN" data-year="2008">
+      <p>Shein is founded.</p>
+    </article>
+    <article data-description="unsold-clothing" data-title="Destruction of unsold clothing" data-year="2026">
+      <p>The EU’s ban on destroying unsold clothing begins applying to large companies.</p>
+      <p>A prohibition on destroying unsold clothing, accessories, and footwear, with specified exceptions. Medium-sized companies are scheduled to come within scope in 2030.</p>
+    </article>
+    <article data-description="classical-conditioning" data-title="Classical conditioning" data-year="1904">
+      <p>Ivan Pavlov’s experiments showed that animals could learn to respond to a signal associated with food, even before the food appeared. This became known as classical conditioning: learning an association between things.</p>
+      <p>A cue can acquire motivational power through association with a reward.</p>
+    </article>
+    <article data-description="dopamine" data-title="Dopamine" data-year="1910">
+      <p>Dopamine was first synthesised in 1910. However, scientists did not yet understand its importance in the brain.</p>
+    </article>
+    <article data-description="psychology-enters-advertising" data-title="Psychology enters advertising" data-year="1920">
+      <p>John B. Watson was a leading figure in behaviourism. Watson joined J. Walter Thompson after leaving academia in 1920. He was involved in market research, investigations of cigarette brand appeal and habit formation, and advertising campaigns.</p>
+      <p>This was a direct movement of psychological expertise into commercial work. For example, advertisers repeatedly presented a product alongside affection, reassurance, or admiration, hoping that the product itself would acquire some of those associations.</p>
+    </article>
+    <article data-description="reinforcement-and-the-brain" data-title="Reinforcement and the brain" data-year="1954">
+      <p>James Olds and Peter Milner found that rats would repeatedly perform an action to receive electrical stimulation in certain brain regions.</p>
+      <p>This was a landmark demonstration that stimulation within the brain could act as a reinforcer—a consequence that makes a behaviour more likely to happen again. The experiment did not itself establish dopamine’s role or discover a single universal “pleasure button.”</p>
+    </article>
+    <article data-description="dopamine-in-brain-tissue" data-title="Dopamine in brain tissue" data-year="1957">
+      <p>Kathleen Montagu reported dopamine in brain tissue in 1957, helping establish it as a neurotransmitter—a chemical messenger between nerve cells. Much of this early work concerned movement and what would become treatments for Parkinson’s disease.</p>
+    </article>
+    <article data-description="reward-prediction-errors" data-title="Reward prediction errors" data-year="1997">
+      <p>Researchers connect dopamine neuron activity to reward prediction errors: differences between an expected reward and what actually happens. In the classic findings, an unexpected reward produces a response; after learning, the response can shift to the cue predicting that reward. An expected reward that fails to arrive can produce a decrease in activity.</p>
+    </article>
+    <article data-description="loyalty-programmes" data-title="Loyalty programmes and the illusion of progress" data-year="2006">
+      <p>A 2006 study found that customers in a café loyalty programme purchased coffee more frequently as they approached a free coffee.</p>
+      <p>Even the appearance of progress mattered: a twelve-stamp card with two stamps already supplied was completed faster than a ten-stamp card with none, although both required ten purchases. This is direct evidence that the design of a reward programme can change purchasing behaviour.</p>
+    </article>
+    <article data-description="brain-imaging-and-purchases" data-title="Brain imaging and purchase decisions" data-year="2007">
+      <p>In 2007, Brian Knutson and colleagues used brain imaging to investigate purchase decisions. Activity in regions associated with anticipated gains and other aspects of valuation helped predict whether participants would buy a product. The study linked purchasing to reward-related processes.</p>
+    </article>
+    <article data-description="youtube-haul-videos" data-title="YouTube haul videos" data-year="2012">
+      <p>By 2012, a university study was already examining YouTube haul videos: creators displaying and discussing recent purchases. Its interviews and video analysis identified themes of community, identity, and the relationship between producing and consuming content.</p>
+    </article>
+    <article data-description="dark-patterns" data-title="Dark patterns" data-year="2019">
+      <p>In 2019, a study analysed approximately 53,000 product pages across 11,000 shopping websites, identifying 1,818 instances of dark patterns.</p>
+      <p>The examples shown alongside this entry are:</p>
+      <dl>
+        <dt>Increase spending</dt>
+        <dd>An extra paid item appears automatically.</dd>
+        <dt>False urgency</dt>
+        <dd>A sale countdown resets after expiring.</dd>
+        <dt>Make waiting feel risky</dt>
+        <dd>An unreliable “Only two left” warning.</dd>
+        <dt>Discourage leaving</dt>
+        <dd>Signing up is easy; cancelling requires extra steps.</dd>
+      </dl>
+    </article>
+    <article data-description="pandemic-and-online-shopping" data-title="Pandemic and online shopping" data-year="2021">
+      <p>Pandemic’s acceleration of online shopping.</p>
+      <p>UNCTAD reported that online retail’s share of total retail sales increased from 16% in 2019 to 19% in 2020 across the seven economies examined, including China, the US, and the UK.</p>
+    </article>
+    <article data-description="buy-now-pay-later" data-title="Buy Now, Pay Later" data-year="2022">
+      <p>“Buy Now, Pay Later” becomes a major consumer-spending issue.</p>
+    </article>
+    <article data-description="cotton-production-and-slavery" data-title="Cotton production and slavery" data-year="1781">
+      <p>As British mills expanded, manufacturers needed increasing quantities of raw cotton. Faster spinning increased demand, connecting industrial growth to the expansion of plantation slavery. Between 1781 and 1791, the amount of raw cotton supplied to Britain more than tripled.</p>
+    </article>
+    <article data-description="factory-act" data-title="The Factory Act limits child labour in Britain" data-year="1833">
+      <p>Following investigations into the mistreatment of children in textile factories, Britain passed the Factory Act. It prohibited most factory employment below the age of nine, limited working hours for older children, and required schooling for those under thirteen. Four factory inspectors were appointed, although enforcement remained weak.</p>
+    </article>
+    <article data-description="slavery-abolished-us" data-title="Slavery is abolished in the United States" data-year="1865">
+      <p>On 6 December, the Thirteenth Amendment was ratified, abolishing slavery and involuntary servitude in the United States, except as punishment for a crime following conviction. This marked a fundamental legal turning point in the history of slavery.</p>
+    </article>
+    <article data-description="triangle-waist-company-fire" data-title="Triangle Waist Company fire" data-year="1911">
+      <p>On 25 March, a fire at the Triangle Waist Company in New York City killed 146 workers, many of them young immigrant women. Inadequate escape routes and fire precautions turned the factory into a deadly workplace, exposing the severe exploitation and unsafe conditions faced by garment workers.</p>
+    </article>
+    <article data-description="el-monte-forced-labour" data-title="Forced labour exposed in El Monte, California" data-year="1995">
+      <p>On 2 August, authorities freed 72 Thai garment workers held captive in a California sweatshop. They had been forced to sew clothing for sixteen hours a day, seven days a week, behind fences topped with razor wire. The case exposed modern slavery within the American clothing industry.</p>
+    </article>
+    <article data-description="ali-enterprises-fire" data-title="Ali Enterprises factory fire, Pakistan" data-year="2012">
+      <p>On 11 September, a fire at the Ali Enterprises garment factory in Karachi killed more than 250 workers. The disaster exposed the devastating human cost of unsafe garment production. An agreement later facilitated by the International Labour Organization secured additional compensation from the factory’s main buyer, KiK.</p>
+    </article>
+    <article data-description="tazreen-fashions-fire" data-title="Tazreen Fashions factory fire, Bangladesh" data-year="2012">
+      <p>On 24 November, a fire at the Tazreen Fashions factory killed at least 112 workers. Survivors reported that managers initially prevented them from leaving and that escape routes were obstructed. The disaster exposed serious failures in worker protection, just five months before the Rana Plaza collapse.</p>
+    </article>
+    <article data-description="rana-plaza-collapse" data-title="Rana Plaza collapse, Bangladesh" data-year="2013">
+      <p>On 24 April, the Rana Plaza building, which housed five garment factories, collapsed, killing at least 1,134 people and injuring more than 2,500. The disaster became a defining moment in the global garment industry and prompted coordinated international efforts to compensate victims and their families.</p>
+    </article>
+    <article data-description="bangladesh-accord" data-title="Bangladesh Accord on factory safety" data-year="2013">
+      <p>On 15 May, following the Rana Plaza collapse, clothing companies and trade unions signed the Accord on Fire and Building Safety in Bangladesh. It established a framework for independent factory inspections and safety improvements, marking an important step towards holding international brands accountable for conditions in their supply chains.</p>
+    </article>
+    <article data-description="shein-supply-chain-investigation" data-title="Investigation into SHEIN’s supply chain" data-year="2021">
+      <p>Public Eye published an investigation into SHEIN’s suppliers in Guangzhou, China. Researchers located seventeen suppliers, including informal workshops, and reported working weeks of approximately seventy-five hours, alongside concerns about missing contracts, insufficient rest, and unsafe workplaces. The findings highlighted the working conditions behind ultra-fast fashion.</p>
+    </article>
+  </template>
+
+  <dialog class="art-popup description-popup" id="timeline-description" aria-labelledby="description-title" tabindex="-1">
+    <header class="description-header">
+      <h2 id="description-title"></h2>
+      <button class="popup-close panel-close description-close" type="button" aria-label="Close description">
+        <svg viewBox="625.055 12.3893 16.416 16.92" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M625.055 29.3093L631.439 20.4773L625.583 12.3893H629.135L631.775 16.2053L633.263 18.3173C633.791 17.5973 634.271 16.9253 634.751 16.2053L637.391 12.3893H640.943L635.135 20.3813L641.471 29.3093H637.871L634.991 25.1093L633.263 22.5653L631.535 25.1093L628.631 29.3093H625.055Z"/>
+        </svg>
+      </button>
+    </header>
+    <div class="description-content">
+      <div class="description-image"><img alt=""></div>
+      <div class="description-details">
+        <section class="description-copy">
+          <h3 id="description-copy-title">Product description</h3>
+          <div class="description-text" role="region" aria-labelledby="description-copy-title" tabindex="0"></div>
+        </section>
+        <section class="description-meta">
+          <h3>Year</h3>
+          <p class="description-year"></p>
+          <div class="description-actions">
+            <p class="description-cart-status" role="status"></p>
+            <button class="description-add" type="button">
+              <img src="immagini/newaddtocart.svg" width="98" height="41" alt="Add to cart">
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="art-popup cart-popup" id="cart-popup" aria-labelledby="cart-title" tabindex="-1">
+    <header class="description-header">
+      <h2 id="cart-title">Cart</h2>
+      <button class="popup-close panel-close" type="button" aria-label="Close cart">
+        <svg viewBox="625.055 12.3893 16.416 16.92" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M625.055 29.3093L631.439 20.4773L625.583 12.3893H629.135L631.775 16.2053L633.263 18.3173C633.791 17.5973 634.271 16.9253 634.751 16.2053L637.391 12.3893H640.943L635.135 20.3813L641.471 29.3093H637.871L634.991 25.1093L633.263 22.5653L631.535 25.1093L628.631 29.3093H625.055Z"/>
+        </svg>
+      </button>
+    </header>
+    <div class="cart-body">
+      <p class="cart-empty">Your cart is empty.</p>
+      <ul class="cart-items" aria-label="Items in cart"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="art-popup empathy-popup" aria-label="Beware. You may recognise your lack of empathy."
           aria-describedby="empathy-description" tabindex="-1" autofocus>
     <img src="immagini/bewareempathy.svg" width="412" height="193" alt="">
     <p id="empathy-description" hidden>This website might make you realise the consequences of your actions and how easily you can be manipulated.</p>
-    <button class="empathy-close" type="button" aria-label="Close warning">
+    <button class="popup-close empathy-close" type="button" aria-label="Close warning">
       <svg viewBox="368.482 17.6635 20.218 20.3365" aria-hidden="true" focusable="false">
         <path fill="currentColor" d="M368.482 38L376.34 27.3776L369.074 17.6635H373.378L376.774 22.481L378.591 25.2057L380.486 22.481L383.803 17.6635H388.107L380.841 27.3776L388.7 38H384.395L380.604 32.6691L378.591 29.7469L376.616 32.6691L372.786 38H368.482Z"/>
       </svg>
     </button>
   </dialog>
 
-  <dialog class="cart" aria-labelledby="cart-title">
-    <h2 id="cart-title">Cart</h2>
-    <p class="cart-summary" aria-live="polite">Your cart is empty.</p>
-    <form method="dialog">
-      <button type="submit">Close</button>
-    </form>
+  <dialog class="art-popup discount-popup" data-step="offer" aria-labelledby="discount-offer-title"
+          aria-describedby="discount-offer-description" tabindex="-1" autofocus>
+    <div class="discount-panel discount-offer" data-discount-panel="offer">
+      <img src="immagini/limited%20edition.svg" width="467" height="539" alt="" fetchpriority="low">
+      <h2 id="discount-offer-title" hidden>Limited edition! Human being</h2>
+      <p id="discount-offer-description" hidden>Distribution: worldwide. Terms and conditions apply. By accepting this offer, you agree to benefit from another person’s labour at the expense of their freedom, dignity and wellbeing. Your discount may come at their cost. Human consequences are not included in the advertised price.</p>
+      <button class="popup-close" type="button" data-discount-next="confirm" aria-label="Close offer">
+        <svg viewBox="412.518 23.5314 20.218 20.3365" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M412.518 43.8679L420.376 33.2455L413.11 23.5314H417.414L420.81 28.349L422.627 31.0737L424.522 28.349L427.839 23.5314H432.143L424.878 33.2455L432.736 43.8679H428.432L424.641 38.537L422.627 35.6148L420.652 38.537L416.822 43.8679H412.518Z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="discount-panel discount-confirm" data-discount-panel="confirm" hidden>
+      <img src="immagini/areyou%20sure.svg" width="613" height="122" alt="">
+      <h2 id="discount-confirm-title" hidden>Are you sure?</h2>
+      <p id="discount-confirm-description" hidden>Someone else is paying the price so you don’t have to. Still want to give up your discount?</p>
+      <button class="discount-choice discount-keep" type="button" data-discount-next="great" aria-label="Keep my discount"></button>
+      <button class="discount-choice discount-decline" type="button" data-discount-next="close" aria-label="No thanks, I’d rather pay a fair price"></button>
+    </div>
+    <div class="discount-panel discount-great" data-discount-panel="great" hidden>
+      <img src="immagini/great.svg" width="286" height="111" alt="">
+      <h2 id="discount-great-title" hidden>Great!</h2>
+      <p id="discount-great-description" hidden>Discount applied. Human cost hidden. Happy shopping.</p>
+      <button class="popup-close" type="button" data-discount-next="close" aria-label="Close confirmation">
+        <svg viewBox="240.816 17.6635 20.218 20.3365" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M240.816 38L248.674 27.3776L241.408 17.6635H245.712L249.108 22.481L250.925 25.2057L252.82 22.481L256.137 17.6635H260.441L253.175 27.3776L261.034 38H256.729L252.938 32.6691L250.925 29.7469L248.95 32.6691L245.12 38H240.816Z"/>
+        </svg>
+      </button>
+    </div>
   </dialog>
+
 </body>
 </html>
